@@ -16,9 +16,7 @@ pipeline {
     stages {
         stage('Deploy and verify') {
             steps {
-                dir('/home/hemanth/projects/tomcat-automation') {
-                    sh 'bash deploy-local.sh "$VERSION"'
-                }
+                sh 'bash deploy-local.sh "$VERSION"'
             }
         }
     }
