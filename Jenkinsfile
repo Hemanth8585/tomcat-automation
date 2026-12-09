@@ -13,7 +13,13 @@ pipeline {
         disableConcurrentBuilds()
     }
 
-    stages {
+     stages {
+        stage('Validate scripts') {
+            steps {
+                sh 'bash -n deploy-local.sh && bash -n smoke-test.sh'
+            }
+        }
+
         stage('Deploy and verify') {
             steps {
                 sh 'bash deploy-local.sh "$VERSION"'
