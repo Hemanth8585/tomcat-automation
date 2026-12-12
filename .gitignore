@@ -1,3 +1,15 @@
 # Temporary editor recovery files
 *.swp
 *.swo
+
+# Terraform downloaded files and local state
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Local variable values
+*.tfvars
+*.tfvars.json
