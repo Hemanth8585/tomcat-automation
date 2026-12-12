@@ -16,3 +16,28 @@ Kubernetes, Bash and Jenkins.
 ## Current scope
 This project runs locally using Docker Desktop Kubernetes.
 AWS ECR, EKS and Terraform infrastructure are planned extensions.
+
+## Prerequisites
+- Ubuntu through WSL2 on Windows.
+- Docker Desktop running with Ubuntu WSL integration enabled.
+- Docker Desktop Kubernetes enabled.
+- kubectl configured with the docker-desktop context.
+- Git, Bash, curl and grep available.
+- Local images tomcat-automation:v1 and tomcat-automation:v2.
+- The tomcat-lab Deployment and Service already created.
+- Jenkins running with Git and Pipeline support.
+- Jenkins execution account able to access Docker and Kubernetes.
+
+## Deploy from Ubuntu
+Run from the project directory:
+
+bash deploy-local.sh v2
+
+Use v1 instead of v2 to deploy the earlier release.
+
+## Deploy from Jenkins
+1. Open tomcat-local-pipeline.
+2. Select Build with Parameters.
+3. Choose VERSION: v1 or v2.
+4. Click Build.
+5. Check Console Output for the expected version and SUCCESS.
