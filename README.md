@@ -41,3 +41,15 @@ Use v1 instead of v2 to deploy the earlier release.
 3. Choose VERSION: v1 or v2.
 4. Click Build.
 5. Check Console Output for the expected version and SUCCESS.
+
+## Verification completed
+- Deployed v2 through Jenkins and confirmed Version: 2.
+- Tested the v2 page while expecting version 1: test returned 1.
+- Restored v1 through Jenkins and confirmed Version: 1.
+- Checked the Kubernetes Deployment image: tomcat-automation:v1.
+- Confirmed unsupported version v3 is rejected with exit code 2.
+
+## Recovery approach
+Select a previously tested image version in Jenkins and deploy it.
+The pipeline waits for rollout and verifies the expected page version.
+Recovery is manually initiated; automatic rollback is not implemented.
