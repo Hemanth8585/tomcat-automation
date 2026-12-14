@@ -29,7 +29,15 @@ pipeline {
                 }
             }
         }
-
+        stage('Validate ECR configuration') {
+            steps {
+                dir('terraform/aws-ecr') {
+                    sh 'terraform fmt -check'
+                    sh 'terraform init -backend=false -input=false -lockfile=readonly'
+                    sh 'terraform validate'
+                }
+            }
+        }
         stage('Deploy and verify') {
             steps {
                 sh 'bash deploy-local.sh "$VERSION"'
