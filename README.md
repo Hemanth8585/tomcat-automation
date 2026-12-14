@@ -53,3 +53,22 @@ Use v1 instead of v2 to deploy the earlier release.
 Select a previously tested image version in Jenkins and deploy it.
 The pipeline waits for rollout and verifies the expected page version.
 Recovery is manually initiated; automatic rollback is not implemented.
+
+
+## Terraform practice
+- Defined an input variable and output.
+- Tested command-line variable overrides.
+- Created a local file using the HashiCorp Local provider.
+- Detected a manual file change and restored the declared content.
+- Destroyed the practice resource and verified an empty resource state.
+- Committed configuration and the provider lock file.
+- Excluded generated files and Terraform state from Git.
+
+## Pipeline checks
+Before deployment, Jenkins checks:
+1. Bash script syntax.
+2. Terraform formatting.
+3. Terraform provider initialization using the committed lock file.
+4. Terraform configuration validity.
+
+The pipeline does not run Terraform apply or destroy.
