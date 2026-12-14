@@ -13,10 +13,20 @@ pipeline {
         disableConcurrentBuilds()
     }
 
-     stages {
+    stages {
         stage('Validate scripts') {
             steps {
                 sh 'bash -n deploy-local.sh && bash -n smoke-test.sh'
+            }
+        }
+
+        stage('Validate Terraform') {
+            steps {
+                dir('terraform/local-practice') {
+                    sh 'terraform fmt -check'
+                    sh 'terraform init -backend=false -input=false -lockfile=readonly'
+                    sh 'terraform validate'
+                }
             }
         }
 
