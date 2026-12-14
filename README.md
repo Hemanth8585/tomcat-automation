@@ -85,3 +85,15 @@ It defines:
 
 Jenkins checks formatting, initializes the provider and validates
 the configuration. No ECR repository has been created in AWS.
+
+## Completed AWS ECR exercise
+- Created a private ECR repository in London using Terraform.
+- Authenticated Docker using a temporary ECR token.
+- Uploaded and verified Tomcat images v1 and v2.
+- Viewed both images in the AWS Console.
+- Deleted tagged and remaining untagged image entries.
+- Destroyed the repository using Terraform.
+- Confirmed empty Terraform state and RepositoryNotFoundException.
+
+The repository is currently deleted. Configuration remains in Git
+so it can be recreated for a future EKS deployment.
