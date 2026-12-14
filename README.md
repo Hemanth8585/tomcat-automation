@@ -72,3 +72,16 @@ Before deployment, Jenkins checks:
 4. Terraform configuration validity.
 
 The pipeline does not run Terraform apply or destroy.
+
+## AWS ECR configuration
+Terraform configuration is prepared in terraform/aws-ecr.
+
+It defines:
+- AWS provider with London region (eu-west-2).
+- Private ECR repository named tomcat-automation.
+- Immutable image tags to prevent overwriting existing tags.
+- Protection against deleting a repository that contains images.
+- An output for the repository URL.
+
+Jenkins checks formatting, initializes the provider and validates
+the configuration. No ECR repository has been created in AWS.
