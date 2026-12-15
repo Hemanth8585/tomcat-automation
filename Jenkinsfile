@@ -22,7 +22,7 @@ pipeline {
         stage('Validate scripts') {
     steps {
         sh 'bash -n deploy-local.sh && bash -n deploy-eks.sh && bash -n smoke-test.sh'
-        sh 'aws sts get-caller-identity --profile tomcat-lab --query Arn --output text --no-cli-pager'
+        
             }
         }
 
@@ -64,6 +64,15 @@ pipeline {
                 sh 'bash deploy-local.sh "$VERSION"'
             }
         }
+
+        stage('Check AWS identity') {
+    when {
+        expression { params.TARGET == 'eks' }
+    }
+    steps {
+        sh 'aws sts get-caller-identity --profile tomcat-lab --query Arn --output text --no-cli-pager'
+    }
+}
 
         stage('Deploy to EKS') {
             when {
