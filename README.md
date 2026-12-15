@@ -97,3 +97,23 @@ the configuration. No ECR repository has been created in AWS.
 
 The repository is currently deleted. Configuration remains in Git
 so it can be recreated for a future EKS deployment.
+
+## AWS EKS lab — completed
+
+- Provisioned a VPC, two public subnets, routing, IAM roles,
+  an EKS cluster, and one managed EC2 worker using Terraform.
+- Stored Tomcat v1 and v2 images in a private ECR repository.
+- Deployed Tomcat to EKS using kubectl.
+- Verified v1, upgraded to v2, and manually recovered to v1.
+- Smoke tests passed for each deployed version.
+- Viewed the running pod in the AWS EKS console.
+- Destroyed all 17 Terraform-managed EKS resources.
+- Emptied ECR and destroyed its repository.
+- Confirmed the cluster and repository no longer existed.
+
+Jenkins automates the local Kubernetes deployment.
+The EKS deployment and recovery were performed manually.
+Jenkins deployment to EKS is a future enhancement.
+
+This was a single-worker learning lab, not a highly available
+production environment.
