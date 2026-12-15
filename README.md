@@ -111,9 +111,23 @@ so it can be recreated for a future EKS deployment.
 - Emptied ECR and destroyed its repository.
 - Confirmed the cluster and repository no longer existed.
 
-Jenkins automates the local Kubernetes deployment.
-The EKS deployment and recovery were performed manually.
-Jenkins deployment to EKS is a future enhancement.
+## Jenkins deployment to EKS — completed
+
+- Added TARGET selection: local or eks.
+- Validated Bash scripts and Terraform configurations before deployment.
+- Verified the AWS identity only for EKS deployments.
+- Successfully deployed Tomcat v2 to EKS through Jenkins.
+- Successfully recovered to v1 through Jenkins.
+- Verified each release using an automated smoke test.
+- Used a temporary kubeconfig and automatically cleaned up port-forwarding.
+- Deleted EKS infrastructure and the ECR repository after testing.
+
+Infrastructure creation and image uploads were performed manually.
+Jenkins automated application deployment and verification using existing
+infrastructure and images.
+
+The lab used a temporary AWS login session available to Jenkins.
+Unattended production authentication remains a future enhancement.
 
 This was a single-worker learning lab, not a highly available
 production environment.
