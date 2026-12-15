@@ -20,8 +20,9 @@ pipeline {
 
     stages {
         stage('Validate scripts') {
-            steps {
-                sh 'bash -n deploy-local.sh && bash -n deploy-eks.sh && bash -n smoke-test.sh'
+    steps {
+        sh 'bash -n deploy-local.sh && bash -n deploy-eks.sh && bash -n smoke-test.sh'
+        sh 'aws sts get-caller-identity --profile tomcat-lab --query Arn --output text --no-cli-pager'
             }
         }
 
